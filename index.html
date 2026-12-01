@@ -1,124 +1,130 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>App Tính Lương</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
-body{background:#f2f2f2;padding:15px}
-.box{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 6px #00000015}
-h1{text-align:center;color:#222;font-size:22px;margin-bottom:15px}
-label{display:block;margin:8px 0 4px;font-weight:500}
-input{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{width:100%;padding:14px;background:#2980b9;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin:15px 0}
-.ketqua{background:#27ae60;color:#fff;padding:16px;border-radius:10px;font-size:17px;line-height:1.6}
-.red{color:#ff4444}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Tính Lương Nhân Viên</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+        body{background:#f3f4f6;padding:15px}
+        .box{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 6px #00000015}
+        h1{text-align:center;color:#222;font-size:22px;margin-bottom:15px}
+        label{display:block;margin:8px 4px;font-weight:500;color:#333}
+        input{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+        button{width:100%;padding:14px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin:15px 0}
+        .ketqua{background:#16a34a;color:#fff;padding:14px;border-radius:10px;font-size:18px;font-weight:bold;text-align:center}
+        .red{color:#ef4444;font-weight:bold}
+    </style>
 </head>
 <body>
 <h1>💰 TÍNH LƯƠNG NHÂN VIÊN</h1>
 
 <div class="box">
 <label>Lương cơ bản</label>
-<input type="number" id="luongcb">
+<input type="number" id="luongCB">
 
-<label>Pc môi trường</label>
-<input type="number" id="pcmoitruong">
+<label>Phụ cấp môi trường</label>
+<input type="number" id="pcMT">
 
 <label>Phụ cấp trách nhiệm</label>
-<input type="number" id="pctrachnhiem">
+<input type="number" id="pcTN">
 
 <label>Hỗ trợ xăng</label>
-<input type="number" id="hotroxang">
+<input type="number" id="hoTroXang">
 
 <label>Hỗ trợ nhà ở</label>
-<input type="number" id="hotronhao">
+<input type="number" id="hoTroNhaO">
 
 <label>Tiền chuyên cần</label>
-<input type="number" id="chuyencan">
-</div>
+<input type="number" id="tienChuyenCan">
 
-<div class="box">
 <label>Số ngày công của tháng</label>
-<input type="number" id="songaycongthang">
+<input type="number" id="soNgayCongThang">
 
-<label>Số ngày đi làm ca ngày hoặc HC</label>
-<input type="number" id="songaycadayHC">
+<label>Số ngày đi làm thực tế (ca ngày hoặc HC)</label>
+<input type="number" id="soNgayDiLamThucTe">
 
 <label>Số ngày đi làm ca đêm</label>
-<input type="number" id="songaycadem">
+<input type="number" id="soNgayCaDem">
 
 <label>Số ngày đi làm chủ nhật</label>
-<input type="number" id="songaychunhat">
-</div>
+<input type="number" id="soNgayChuNhat">
 
-<div class="box">
 <label>Số giờ tăng ca 1.5</label>
-<input type="number" id="giotangca15">
+<input type="number" id="gioTC15">
 
 <label>Số giờ tăng ca 2. ca đêm</label>
-<input type="number" id="giotangca2dem">
+<input type="number" id="gioTC2CaDem">
 
 <label>Số giờ tăng ca 2. chủ nhật</label>
-<input type="number" id="giotangca2cn">
+<input type="number" id="gioTC2ChuNhat">
 
 <label>Số giờ tăng ca 2.7</label>
-<input type="number" id="giotangca27">
+<input type="number" id="gioTC27">
 </div>
 
-<button onclick="tinhLuong()">🧮 TÍNH TỔNG LƯƠNG</button>
+<button onclick="tinhLuong()">📊 TÍNH LƯƠNG</button>
 
-<div class="box ketqua" id="ketqua"></div>
+<div class="box">
+<p>Lương đóng BHXH: <span id="luongDongBHXH" class="red">0</span></p>
+<p>Tiền kỹ năng: <span id="tienKyNang" class="red">0</span></p>
+<p>Tiền tăng ca 1 giờ: <span id="tienTC1h" class="red">0</span></p>
+<p>Tiền phụ cấp ca đêm: <span id="tienPCCaDem" class="red">0</span></p>
+<p>Tiền tăng ca 1.5: <span id="tienTC15" class="red">0</span></p>
+<p>Tiền tăng ca 2: <span id="tienTC2" class="red">0</span></p>
+<p>Tiền tăng ca 2.7: <span id="tienTC27" class="red">0</span></p>
+<p>Tiền cơm: <span id="tienCom" class="red">0</span></p>
+<p>Tiền BHXH trừ: <span id="tienBHXH" class="red">0</span></p>
+<p>Tiền công đoàn: <span id="tienCongDoan" class="red">0</span></p>
+</div>
+
+<div class="ketqua">
+TỔNG LƯƠNG NHẬN: <span id="tongLuong">0</span> VNĐ
+</div>
 
 <script>
 function tinhLuong(){
-const luongcb = Number(document.getElementById('luongcb').value)
-const pcmoitruong = Number(document.getElementById('pcmoitruong').value)
-const pctrachnhiem = Number(document.getElementById('pctrachnhiem').value)
-const hotroxang = Number(document.getElementById('hotroxang').value)
-const hotronhao = Number(document.getElementById('hotronhao').value)
-const chuyencan = Number(document.getElementById('chuyencan').value)
+const luongCB = Number(document.getElementById('luongCB').value)
+const pcMT = Number(document.getElementById('pcMT').value)
+const pcTN = Number(document.getElementById('pcTN').value)
+const hoTroXang = Number(document.getElementById('hoTroXang').value)
+const hoTroNhaO = Number(document.getElementById('hoTroNhaO').value)
+const tienChuyenCan = Number(document.getElementById('tienChuyenCan').value)
+const soNgayCongThang = Number(document.getElementById('soNgayCongThang').value)
+const soNgayDiLamThucTe = Number(document.getElementById('soNgayDiLamThucTe').value)
+const soNgayCaDem = Number(document.getElementById('soNgayCaDem').value)
+const soNgayChuNhat = Number(document.getElementById('soNgayChuNhat').value)
+const gioTC15 = Number(document.getElementById('gioTC15').value)
+const gioTC2CaDem = Number(document.getElementById('gioTC2CaDem').value)
+const gioTC2ChuNhat = Number(document.getElementById('gioTC2ChuNhat').value)
+const gioTC27 = Number(document.getElementById('gioTC27').value)
 
-const songaycongthang = Number(document.getElementById('songaycongthang').value)
-const songaycadayHC = Number(document.getElementById('songaycadayHC').value)
-const songaycadem = Number(document.getElementById('songaycadem').value)
-const songaychunhat = Number(document.getElementById('songaychunhat').value)
+// Công thức
+const luongDongBHXH = luongCB + pcMT + pcTN
+const tienKyNang = 1000000 - ((1000000 / soNgayCongThang) * (soNgayCongThang - soNgayDiLamThucTe))
+const tienTC1h = (luongDongBHXH / soNgayCongThang) / 8
+const tienPCCaDem = (((luongDongBHXH + hoTroXang + hoTroNhaO) / soNgayCongThang) / 2) * soNgayCaDem
+const tienTC15 = (tienTC1h * gioTC15) * 1.5
+const tienTC2 = (tienTC1h * (gioTC2CaDem + gioTC2ChuNhat)) * 2
+const tienTC27 = (tienTC1h * gioTC27) * 2.7
+const tienCom = (soNgayDiLamThucTe * 35000) + (((gioTC15 + gioTC2CaDem) / 3) * 35000) + (soNgayChuNhat * 35000)
+const tienBHXH = (luongDongBHXH * 10.5) / 100
+const tienCongDoan = (0.5 * luongDongBHXH) / 100
 
-const giotangca15 = Number(document.getElementById('giotangca15').value)
-const giotangca2dem = Number(document.getElementById('giotangca2dem').value)
-const giotangca2cn = Number(document.getElementById('giotangca2cn').value)
-const giotangca27 = Number(document.getElementById('giotangca27').value)
+const tongLuong = (luongDongBHXH + hoTroXang + hoTroNhaO + tienChuyenCan + tienKyNang + tienPCCaDem + tienTC15 + tienTC2 + tienTC27 + tienCom) - (tienBHXH + tienCongDoan)
 
-// Công thức tính theo yêu cầu
-const luongdongbhxh = luongcb + pcmoitruong + pctrachnhiem
-const songaylamthucte = songaycadayHC + songaycadem
-const tienkynang = 1000000 - ((1000000 / songaycongthang) * (songaycongthang - songaylamthucte))
-const tientangca1h = (luongdongbhxh / songaycongthang) / 8
-const tienphucapcadem = (((luongdongbhxh + hotroxang + hotronhao) / songaycongthang) / 2) * songaycadem
-const tientangca15 = (tientangca1h * giotangca15) * 1.5
-const tientangca2 = (tientangca1h * (giotangca2dem + giotangca2cn)) * 2
-const tientangca27 = (tientangca1h * giotangca27) * 2.7
-const tiencom = (songaylamthucte * 35000) + (((giotangca15 + giotangca2dem) / 3) * 35000) + (songaychunhat * 35000)
-const tienbhxh = (luongdongbhxh * 10.5) / 100
-const tiencongdoan = (0.5 * luongdongbhxh) / 100
-
-const tongLuong = (luongdongbhxh + hotroxang + hotronhao + chuyencan + tienkynang + tienphucapcadem + tientangca15 + tientangca2 + tientangca27 + tiencom) - (tienbhxh + tiencongdoan)
-
-document.getElementById('ketqua').innerHTML = `
-✅ Lương đóng BHXH: ${luongdongbhxh.toLocaleString()} VNĐ<br>
-✅ Tiền kỹ năng: ${tienkynang.toLocaleString()} VNĐ<br>
-✅ Tiền phụ cấp ca đêm: ${tienphucapcadem.toLocaleString()} VNĐ<br>
-✅ Tiền tăng ca 1.5: ${tientangca15.toLocaleString()} VNĐ<br>
-✅ Tiền tăng ca 2: ${tientangca2.toLocaleString()} VNĐ<br>
-✅ Tiền tăng ca 2.7: ${tientangca27.toLocaleString()} VNĐ<br>
-✅ Tiền cơm: ${tiencom.toLocaleString()} VNĐ<br>
-<br>
-❌ Trừ BHXH: <span class="red">${tienbhxh.toLocaleString()} VNĐ</span><br>
-❌ Trừ công đoàn: <span class="red">${tiencongdoan.toLocaleString()} VNĐ</span><br>
-<br>
-<strong>💵 TỔNG LƯƠNG THỰC LĨNH: ${tongLuong.toLocaleString()} VNĐ</strong>
-`
+// Hiển thị kết quả
+document.getElementById('luongDongBHXH').innerText = luongDongBHXH.toLocaleString('vi-VN')
+document.getElementById('tienKyNang').innerText = tienKyNang.toLocaleString('vi-VN')
+document.getElementById('tienTC1h').innerText = tienTC1h.toLocaleString('vi-VN')
+document.getElementById('tienPCCaDem').innerText = tienPCCaDem.toLocaleString('vi-VN')
+document.getElementById('tienTC15').innerText = tienTC15.toLocaleString('vi-VN')
+document.getElementById('tienTC2').innerText = tienTC2.toLocaleString('vi-VN')
+document.getElementById('tienTC27').innerText = tienTC27.toLocaleString('vi-VN')
+document.getElementById('tienCom').innerText = tienCom.toLocaleString('vi-VN')
+document.getElementById('tienBHXH').innerText = tienBHXH.toLocaleString('vi-VN')
+document.getElementById('tienCongDoan').innerText = tienCongDoan.toLocaleString('vi-VN')
+document.getElementById('tongLuong').innerText = tongLuong.toLocaleString('vi-VN')
 }
 </script>
 </body>
