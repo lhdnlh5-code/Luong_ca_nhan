@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TÍNH LƯƠNG</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+        body {
+            background: #e9edf0;
+            padding: 6px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .header h1 {
+            font-size: 17px;
+            color: #00883f;
+        }
+        .header h2 {
+            font-size: 12.5px;
+            color: #555;
+            margin-top: 1px;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 4px;
+            padding: 4px;
+        }
+        .field-row, .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #b9d4e9;
+            border-radius: 3px;
+            padding: 0 5px;
+            background: #e6f0fa;
+            margin-bottom: 2px;
+            min-height: 22px;
+            gap: 4px;
+        }
+        .field-row label, .result-row label {
+            font-size: 12px;
+            color: #000;
+            font-weight: 500;
+            line-height: 1;
+            flex: 1;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+        }
+        .field-row input, .result-row span {
+            width: 53px;
+            min-width: 53px;
+            max-width: 110px;
+            height: 18px;
+            border: 1px solid #94b8d9;
+            border-radius: 2px;
+            background: #ffffff;
+            padding: 0 3px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: right;
+            line-height: 16px;
+            flex-shrink: 0;
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .field-row input {
+            color: #00883f;
+            outline: none;
+        }
+        .field-row input:focus {
+            border-color: #00a651;
+            background: #f0fff4;
+        }
+        .result-row span {
+            color: #d02828;
+        }
+        .result-title {
+            text-align: center;
+            font-size: 14px;
+            color: #444;
+            margin: 6px 0 3px;
+            font-weight: bold;
+        }
+        .total-wrap {
+            text-align: center;
+            margin-top: 6px;
+        }
+        .total {
+            font-size: 15px;
+            font-weight: bold;
+            color: #00883f;
+            border: 2px solid #00883f;
+            border-radius: 4px;
+            padding: 5px 12px;
+            background: #f0fff4;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>✅ TÍNH LƯƠNG</h1>
+    <h2>📝 NHẬP SỐ LIỆU</h2>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <div class="field-row">
+            <label>Lương cơ bản:</label>
+            <input type="text" inputmode="decimal" id="A" oninput="formatCurrencyInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>PC môi trường:</label>
+            <input type="text" inputmode="decimal" id="B" oninput="formatCurrencyInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>PC trách nhiệm:</label>
+            <input type="text" inputmode="decimal" id="C" oninput="formatCurrencyInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Hỗ trợ xăng:</label>
+            <input type="text" inputmode="decimal" id="D" oninput="formatCurrencyInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Hỗ trợ nhà ở:</label>
+            <input type="text" inputmode="decimal" id="E" oninput="formatCurrencyInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Tiền chuyên cần:</label>
+            <input type="text" inputmode="decimal" id="Q" oninput="formatCurrencyInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Phụ cấp khác:</label>
+            <input type="text" inputmode="decimal" id="F" oninput="formatCurrencyInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Số ngày công tháng:</label>
+            <input type="text" inputmode="decimal" id="G" oninput="formatDecimalInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Số ngày công ca ngày/HC:</label>
+            <input type="text" inputmode="decimal" id="I" oninput="formatDecimalInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Số ngày công ca đêm:</label>
+            <input type="text" inputmode="decimal" id="J" oninput="formatDecimalInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="field-row">
+            <label>Số ngày nghỉ không lương:</label>
+            <input type="text" inputmode="decimal" id="T" oninput="formatDecimalInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Số phút đi trễ:</label>
+            <input type="text" inputmode="decimal" id="R" oninput="formatDecimalInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Số ngày tăng ca CN dưới 11T:</label>
+            <input type="text" inputmode="decimal" id="K" oninput="formatDecimalInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Số ngày tăng ca CN từ 11T:</label>
+            <input type="text" inputmode="decimal" id="L" oninput="formatDecimalInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Số giờ TC 1.5:</label>
+            <input type="text" inputmode="decimal" id="M" oninput="formatDecimalInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Số giờ TC không tính cơm:</label>
+            <input type="text" inputmode="decimal" id="Z" oninput="formatCurrencyInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Số giờ TC 2.7:</label>
+            <input type="text" inputmode="decimal" id="N" oninput="formatDecimalInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Số giờ TC 2.ca đêm:</label>
+            <input type="text" inputmode="decimal" id="O" oninput="formatDecimalInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+        <div class="field-row">
+            <label>Số giờ TC 2.chủ nhật:</label>
+            <input type="text" inputmode="decimal" id="P" oninput="formatDecimalInput(this); adjustInputWidth(this); tinhLuong()">
+        </div>
+    </div>
+</div>
+
+<div class="result-title">📊 KẾT QUẢ TÍNH TOÁN</div>
+<div class="two-col">
+    <div class="card">
+        <div class="result-row"><label>Số ngày công thực tế:</label><span id="res_ngaythuc"></span></div>
+        <div class="result-row"><label>Số ngày công tính tiền cơm:</label><span id="res_ngaycom"></span></div>
+        <div class="result-row"><label>Lương BHXH:</label><span id="res_bhxh"></span></div>
+        <div class="result-row"><label>Tiền kỹ năng:</label><span id="res_kn"></span></div>
+        <div class="result-row"><label>Lương 1 giờ:</label><span id="res_1gio"></span></div>
+        <div class="result-row"><label>Phụ cấp ca đêm:</label><span id="res_cadem"></span></div>
+        <div class="result-row"><label>Tiền cơm bị trừ:</label><span id="res_comtru"></span></div>
+        <div class="result-row"><label>Tiền chuyên cần bị trừ:</label><span id="res_qtru"></span></div>
+    </div>
+    <div class="card">
+        <div class="result-row"><label>Tiền đi trễ:</label><span id="res_tre"></span></div>
+        <div class="result-row"><label>Tiền TC1.5:</label><span id="res_tc15"></span></div>
+        <div class="result-row"><label>Tiền TC2:</label><span id="res_tc2"></span></div>
+        <div class="result-row"><label>Tiền TC2.7:</label><span id="res_tc27"></span></div>
+        <div class="result-row"><label>Tiền cơm thực nhận:</label><span id="res_com"></span></div>
+        <div class="result-row"><label>Tiền BHXH:</label><span id="res_trubhxh"></span></div>
+        <div class="result-row"><label>Tiền công đoàn:</label><span id="res_congdoan"></span></div>
+        <div class="result-row"><label>Tiền nghỉ không lương:</label><span id="res_nghi"></span></div>
+    </div>
+</div>
+
+<div class="total-wrap">
+    <div class="total">💰 TỔNG LƯƠNG: <span id="res_tong">0 VNĐ</span></div>
+</div>
+
+<script>
+function measureTextWidth(text, fontSize = '12px', fontWeight = 'bold') {
+    const span = document.createElement('span');
+    span.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font-size:${fontSize};font-weight:${fontWeight};padding:0 2px;line-height:1;`;
+    span.textContent = text;
+    document.body.appendChild(span);
+    const width = span.offsetWidth;
+    document.body.removeChild(span);
+    return width;
+}
+
+function adjustInputWidth(input) {
+    const text = input.value || '';
+    const textWidth = measureTextWidth(text, '12px', 'bold');
+    const minW = 53, maxW = 110;
+    input.style.width = Math.max(minW, Math.min(maxW, textWidth + 6)) + 'px';
+}
+
+function adjustResultWidth(span) {
+    const text = span.textContent || '';
+    const textWidth = measureTextWidth(text, '12px', 'bold');
+    const minW = 53, maxW = 110;
+    span.style.width = Math.max(minW, Math.min(maxW, textWidth + 6)) + 'px';
+}
+
+function formatCurrencyInput(input) {
+    let cursorPos = input.selectionStart;
+    let original = input.value;
+    let cleaned = original.replace(/[^0-9]/g, '');
+    let formatted = cleaned.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    input.value = formatted;
+    if (formatted.length !== original.length) {
+        cursorPos += formatted.length - original.length;
+    }
+    input.selectionStart = input.selectionEnd = cursorPos;
+}
+
+function formatDecimalInput(input) {
+    let cursorPos = input.selectionStart;
+    let original = input.value;
+    let cleaned = original.replace(/[^0-9.,]/g, '');
+    let parts = cleaned.replace(/,/g, '.').split('.');
+    if (parts.length > 2) cleaned = parts[0] + '.' + parts.slice(1).join('');
+    else if (parts.length === 2) cleaned = parts[0] + '.' + parts[1];
+    input.value = cleaned;
+    if (cleaned.length !== original.length) {
+        cursorPos += cleaned.length - original.length;
+    }
+    input.selectionStart = input.selectionEnd = cursorPos;
+}
+
+function val(id) {
+    let v = document.getElementById(id).value;
+    if (!v) return 0;
+    v = v.replace(/,/g, '');
+    return parseFloat(v) || 0;
+}
+
+function roundInt(n) {
+    return Math.round(n);
+}
+
+function formatCurrency(n) {
+    return roundInt(n).toLocaleString('vi-VN') + ' VNĐ';
+}
+
+function formatNumber(n) {
+    return roundInt(n).toLocaleString('vi-VN');
+}
+
+function tinhLuong() {
+    let A=val('A'), B=val('B'), C=val('C'), D=val('D'), E=val('E'), F=val('F');
+    let G=val('G'), I=val('I'), J=val('J'), T=val('T'), R=val('R'), K=val('K'), L=val('L');
+    let M=val('M'), Z=val('Z'), N=val('N'), O=val('O'), P=val('P');
+    let Q = val('Q');
+    
+    let tienNghiKLuong = 0;
+    let tienChuyenCanBiTru = 0;
+    
+    if (T > 0) {
+        tienNghiKLuong = roundInt(((A + B + 2 * C) / G) * T);
+        tienChuyenCanBiTru = Q;
+    } else {
+        tienNghiKLuong = 0;
+        tienChuyenCanBiTru = 0;
+    }
+
+    let soNgayThucTe = roundInt(I + J);
+    let phanNguyen = Math.floor(soNgayThucTe);
+    let soNgayTinhCom = roundInt((soNgayThucTe - phanNguyen > 0) ? phanNguyen + 1 : soNgayThucTe);
+    let luongBHXH = roundInt(A + B + C);
+    let tienKyNang = roundInt(G===0 ? 0 : 1000000 - (1000000/G)*(G - soNgayThucTe));
+    let luong1Gio = roundInt(G===0 ? 0 : luongBHXH / G / 8);
+    let phuCapCaDem = roundInt(G===0 ? 0 : ((A+B+C+D+E)/G/2)*J);
+    let tienTC15 = roundInt(luong1Gio * M * 1.5);
+    let tienTC2 = roundInt(luong1Gio * (O + P) * 2);
+    let tienTC27 = roundInt(luong1Gio * N * 2.7);
+    let tienComGoc = roundInt((soNgayTinhCom + K)*35000 + ((M+O)/3)*35000 + (L*35000*2));
+    let tienComBiTru = roundInt((Z/3)*35000);
+    let tienComThucNhan = roundInt(tienComGoc - tienComBiTru);
+    let tienBHXHKhauTru = roundInt(luongBHXH * 0.105);
+    let tienCongDoan = roundInt(luongBHXH / 200);
+    let tienDiTre = roundInt((luong1Gio / 60) * R);
+    
+    let tongLuong = roundInt((A+B+C) + D + E + Q + F + tienKyNang + phuCapCaDem + tienTC15 + tienTC2 + tienTC27 + tienComThucNhan - tienBHXHKhauTru - tienCongDoan - tienDiTre - tienNghiKLuong - tienChuyenCanBiTru);
+
+    const ids = ['res_ngaythuc','res_ngaycom','res_bhxh','res_kn','res_1gio','res_cadem','res_comtru','res_qtru','res_tre','res_tc15','res_tc2','res_tc27','res_com','res_trubhxh','res_congdoan','res_nghi','res_tong'];
+    const values = [formatNumber(soNgayThucTe),formatNumber(soNgayTinhCom),formatCurrency(luongBHXH),formatCurrency(tienKyNang),formatCurrency(luong1Gio),formatCurrency(phuCapCaDem),formatCurrency(tienComBiTru),formatCurrency(tienChuyenCanBiTru),formatCurrency(tienDiTre),formatCurrency(tienTC15),formatCurrency(tienTC2),formatCurrency(tienTC27),formatCurrency(tienComThucNhan),formatCurrency(tienBHXHKhauTru),formatCurrency(tienCongDoan),formatCurrency(tienNghiKLuong),formatCurrency(tongLuong)];
+    
+    ids.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.textContent = values[i];
+            if (el.tagName === 'SPAN') adjustResultWidth(el);
+        }
+    });
+}
+</script>
+</body>
+</html>
